@@ -28,5 +28,14 @@ If the ask came through chat, reply there too: a few words and a link.
 - An earlier approval that no longer holds: withdraw it before adding a new
   comment.
 
+On a re-review, read the whole PR rather than only commits since the last
+review (start with the new commits, but earlier code stays in scope), and read
+earlier reviews and replies so you neither repeat nor contradict them.
+
+When a finding comes from a state change or ordering of events, name the rule
+it breaks and check every case of that rule, not only the sequence you found.
+Back a blocker with a failing test in your checkout when cheap so one fix
+covers the whole class.
+
 Write the way the user does in a quick review: short, direct, calm, specific.
 No praise sandwich, and no hedging unless the doubt is real.
