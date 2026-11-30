@@ -11,8 +11,10 @@ Three phases: open or update, watch, react. The user should never have to ask
 3. Push. If the branch already has a PR, the push is the update. Don't open a
    second one.
 4. Before asking anyone, review it yourself (`review.md`) until nothing real
-   is left. A slower round of your own is cheaper than a round with people.
-   Don't tag usage-priced review bots unasked.
+   is left, and run the repo's pre-push checks on the exact commit you are
+   putting in front of reviewers (recording a review receipt if your setup
+   uses a pre-push gate). A slower round of your own is cheaper than a round
+   with people. Don't tag usage-priced review bots unasked.
 5. Open it ready, written for a reviewer, or as a draft where the repo keeps
    PRs drafts until a local check passes. Request reviewers the moment it is
    ready, and confirm they were requested: a PR with nobody on it just sits.
@@ -21,9 +23,10 @@ Three phases: open or update, watch, react. The user should never have to ask
    PR, and treat every PR in it the same way.
 7. If it changes how the UI looks, post before and after screenshots from the
    real app, desktop and mobile, cropped to the change.
-8. Ask for review where the team asks, through the `say` skill, unless an ask
-   for this PR is already there. Give the user the PR URL, who was requested,
-   and where the ask is.
+8. Ask for review where the team asks, through the `say` skill, once required
+   checks are green on the PR head (never while checks are still running) and
+   unless an ask for this PR is already there. Give the user the PR URL, who
+   was requested, and where the ask is.
 
 ## Watch
 
@@ -42,10 +45,11 @@ against the current head. Then:
 
 - Checks failed: read the log and find the cause. Fix it if the branch caused
   it. If it is flaky or unrelated, say so with the evidence and re-run.
-- Comments or changes requested: fix what is real and in scope, and review the
-  whole diff again, not only the fix. Give each mechanism a fix adds its own
-  boundary tests. Fix a minor point the second time it is raised. Push, reply
-  on every thread, resolve the fixed ones, and re-request review.
+- Comments or changes requested: fix what is real and in scope — each finding
+  for its whole class (`review.md`) — and review the whole diff again, not
+  only the fix. Give each mechanism a fix adds its own boundary tests. Fix a
+  minor point the second time it is raised. Push, reply on every thread,
+  resolve the fixed ones, and re-request review.
 - Pushbacks: resolve one yourself only once that reviewer has approved. Leave
   it open under a request for changes, before any verdict, or when it declines
   something they called blocking.

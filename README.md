@@ -20,9 +20,10 @@ Code and Codex, and load in any other agent that reads `SKILL.md`.
     ├── scan                 read-only sweeps
     │   ├── refresh          what is open or waiting on you
     │   └── alerts           what alerted, how bad, and whether it will recur
-    └── orchestrate          one session that runs the others (needs cmux)
+    └── orchestrate          sessions that run other sessions (needs cmux)
+        ├── org              0-to-N orchestrator tree, config files, modes, handoff
         ├── start            launch a worker for a lane
-        ├── tick             check every worker, pass on what is new
+        ├── tick             check direct reports, sweep, and run discovery
         ├── close            end a finished lane
         └── worker           what every worker's brief ends with
 ```

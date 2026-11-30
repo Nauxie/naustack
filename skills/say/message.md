@@ -9,7 +9,9 @@
    a typed "@name" sent through a tool often notifies nobody.
 3. A new topic is a new top-level post, not a reply in an old thread.
 4. Review asks go only where engineers review code. A product or design thread
-   gets no PR link and no review ask, even when the PR answers it.
+   gets no PR link and no review ask, even when the PR answers it. When a
+   message in that thread asks an engineer about their own change, name it by
+   number so they know which one.
 5. Say who is doing what only when someone said it in those words.
 
 ## Shapes
