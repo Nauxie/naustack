@@ -13,6 +13,10 @@ other steps do the work; this one sets their order and the bar between them.
      headless one, never a window someone is watching. Keep before and after
      screenshots for the PR.
    - A contract between services: assert what the downstream side receives.
+   - Stateful flows: besides the happy path, drive the real interruptions a
+     user can cause from the product (reload mid-action, switch views, stop
+     crossing a send, two tabs, a server restart mid-turn), using the list
+     from `review.md`.
    - Model calls: read the captured traces.
    - Missing setup, missing auth or a skipped assertion is not a pass. Write
      down what you could not check.
