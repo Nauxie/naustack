@@ -48,8 +48,12 @@ against the current head. Then:
 - Comments or changes requested: fix what is real and in scope — each finding
   for its whole class (`review.md`) — and review the whole diff again, not
   only the fix. Give each mechanism a fix adds its own boundary tests. Fix a
-  minor point the second time it is raised. Push, reply on every thread,
-  resolve the fixed ones, and re-request review.
+  minor point the second time it is raised. Push, reply on every thread and
+  resolve the fixed ones. Re-request review only from reviewers who requested
+  changes or gave no verdict, and reply in the original chat thread once checks are green.
+- Approved with notes: that is an approval. Fix the notes, reply with what
+  changed, and carry on. Ask for another verdict only if the reviewer or a
+  repo rule requires one.
 - Pushbacks: resolve one yourself only once that reviewer has approved. Leave
   it open under a request for changes, before any verdict, or when it declines
   something they called blocking.

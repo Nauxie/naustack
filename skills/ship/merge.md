@@ -8,7 +8,8 @@ sandbox, a plain merge is enough.
 
 - Merge only the PRs the user named in this request. Green checks, an
   approval, your own plan, or permission from an earlier session are not their
-  word.
+  word. A standing merge rule in their instruction files is, for a PR that
+  meets it.
 - Stop at the first environment the merge deploys to. Never start a promote to
   the next one, not even as a plan or a dry run: it ships everything since the
   last release, not only this change.
@@ -18,6 +19,9 @@ sandbox, a plain merge is enough.
 - Read how the repo merges and releases, every time. It changes.
 - Re-check each PR now: head commit, required checks, approvals, open threads.
   If commits landed after the approval, re-read the diff.
+- Check that the approval covers what changed. An infra reviewer's approval
+  doesn't cover application code, and the "approved" badge won't say so:
+  compare the changed paths with who approved.
 - Work out what the merge will deploy. If it reaches further than usual, say
   so and wait.
 - A change that only works if two things deploy at the same moment is not

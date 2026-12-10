@@ -37,6 +37,9 @@ Act only within what the user already approved:
 - New work tab the user started themselves: give it both refs and tell them.
 - A PR ready for review or re-review: its owning worker writes the ask, after
   checking it isn't already there (draft in Autosteer, send in FSD).
+- Waiting on someone else: find the ask, newer than the last change to the
+  thing. If there is none, it goes out this tick. Nobody is late on something
+  they weren't asked.
 - Finished: see `close.md`.
 
 ## 3. Sweep incoming signals
@@ -95,18 +98,11 @@ Rules for asks and claims:
 
 ### Part 2: Search and discovery
 
-When Part 1 is light, or on every full tick, invest in surfacing high-leverage
-work rather than stopping at "nothing open":
-
-- New lanes worth starting (high-impact fixes, evals, reliability or
-  performance checks).
-- Production audits: verify recently shipped features are actually working as
-  intended.
-- Revisits: check merged work against its original spec for gaps or open
-  follow-ups.
-- Tabled or parked work, ranked by real impact rather than whoever labeled it
-  P0.
-- Meta work: improvements to review quality, skills, tooling or workflows.
+When Part 1 is light, or on every full tick, look for work worth taking on
+before anyone asks for it: something already shipped that deserves another
+look, an opportunity next to it, or a need the product doesn't meet yet.
+Production traffic shows where people struggle silently. Follow the most
+promising leads and say why each would matter.
 
 Run deeper discovery in a read-only lane or subagent rather than filling the
 orchestrator's context. Check every candidate against recent history and
