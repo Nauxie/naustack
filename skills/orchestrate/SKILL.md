@@ -55,6 +55,8 @@ its config file (`org.md`) and runs one full tick.
   your outgoing messages waiting on workers). A worker message sitting queued
   there newer than your last tick means cmux stopped waking you: handle it as
   an interruption and tell the user delivery to you is broken.
+- Ask workers for results on the Feed too, "done" and "this tab can close"
+  included, unless you need the answer to finish the current turn.
 - A tab that needs the user in person (a sign-in, an answer only they can give
   there) is shown by a cmux notification raised and cleared by the worker
   (`worker.md`), never a manual mark kept by the orchestrator. Read the
@@ -82,8 +84,10 @@ Autosteer and tell the user.
 
 - Autosteer (default; also "semi autopilot"): moves work along, and stages
   anything sent under the user's name for their decision.
-- FSD (also "full autopilot"): sends under the user's name directly, as close
-  to their voice as `say` gets.
+- FSD (also "full autopilot"): sends routine updates and review asks under the
+  user's name directly, as close to their voice as `say` gets. A product
+  question or a personal conversation someone starts with the user usually
+  still gets a draft.
 
 The user switches with a word, and the switch holds until they switch back —
 never flip out of FSD silently on a quick check-in. When the mode changes,
@@ -96,6 +100,9 @@ modes unless the user switched them too).
 | A review asked of the user by name | Post comments or approvals. Stage a request for changes for them. | Post the review with its verdict. |
 | A message under their name, review asks included | The owning worker saves a draft through `say` (you draft only what no worker owns). Send on their word. | The owning worker sends through `say`, after checking it isn't already there. |
 | Merge | Only on their merge word. | The same. |
+
+Whoever saves or sends a message reads the live thread first. A worker that
+can't read it hands over the facts and the destination, never finished text.
 
 A release past the first environment needs their explicit word in either mode.
 

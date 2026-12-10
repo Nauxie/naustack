@@ -28,7 +28,10 @@ it. For someone else's PR, use the `say` skill instead.
    behaviour, and fix each finding for its whole class: name the rule it
    breaks, find every sibling variant, caller, renderer or file type where
    that rule applies, and fix and test all of them — not only the example
-   named.
+   named. A structural fix (a new datastore, dependency, config or flag, or
+   state moved between processes) is a new feature, not a patch: check its
+   access and deploy wiring, test a partial rollout, and correct any PR claim
+   it makes false.
 7. Run type-check, lint and the tests for what you touched.
 8. On stateful changes (sends and acknowledgments, retries, timers, streams,
    handoffs, resumes), run one interruption sweep after the first round's
@@ -37,8 +40,10 @@ it. For someone else's PR, use the `say` skill instead.
    or lands after context changed (another tab/view/turn, a restarted server).
    Send that list to other model families, and give every reachable case a
    failing test or an end-to-end step.
-9. Hand the new diff to a reviewer with fresh context. Don't tell it what was
-   already found: a reviewer told what was found tends to confirm it.
+9. Commit, then hand the whole branch diff, not only the fixes, to a reviewer
+   with fresh context, and have it report the base and head commits it read.
+   Don't tell it what was already found: a reviewer told what was found tends
+   to confirm it.
 
 Stop when a fresh reviewer finds no blocker and nothing that should be fixed.
 Narrow edge cases and nits don't start another round: either fix them or list

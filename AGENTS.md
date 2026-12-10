@@ -56,7 +56,8 @@ their subagents). The skills in this repo assume these rules.
 
 - Pushing to the default branch, merging, deploying, and sending anything
   under their name. Messages go through the `say` skill.
-- A yes for one of these does not carry over to the next.
+- A yes for one of these does not carry over to the next. A standing rule the
+  user wrote into an instruction file counts as their word for what meets it.
 
 ## Where corrections go
 

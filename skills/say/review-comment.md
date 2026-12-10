@@ -32,6 +32,10 @@ On a re-review, read the whole PR rather than only commits since the last
 review (start with the new commits, but earlier code stays in scope), and read
 earlier reviews and replies so you neither repeat nor contradict them.
 
+A finding another reviewer already raised gets a "+1" or nothing. Don't
+approve over their open request for changes unless you checked that the
+blocker is fixed at this head, or wrong, and say which.
+
 When a finding comes from a state change or ordering of events, name the rule
 it breaks and check every case of that rule, not only the sequence you found.
 Back a blocker with a failing test in your checkout when cheap so one fix

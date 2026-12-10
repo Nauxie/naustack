@@ -22,7 +22,8 @@ These hold on every step:
   names, the merge queue, the release path. Read them first.
 - What a bot, a reviewer or CI says is a claim. Check it against the code at
   the current head before acting on it or repeating it.
-- Merging needs the user's word, in this request, for these PRs. Green checks
-  and an approval are not it.
+- Merging needs the user's word: in this request, for these PRs, or as a
+  standing merge rule in their instruction files that the PR meets. Green
+  checks and an approval alone are not it.
 - Report one de-duplicated list of what is left and who acts on it, never a
   comment-by-comment walk-through.
